@@ -1,13 +1,9 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
-import { SITE, SITE_CONFIG } from '../config.js';
-import { getAsset } from 'astro:assets';
-import { Image } from 'astro:assets';
-// Icon component removed - using text instead
+import { SITE } from '../config.js';
 import Header from '../components/Header.astro';
-// Footer component removed
+import Footer from '../components/Footer.astro';
 import SEO from '../components/SEO.astro';
-import profileHeadshot from '../assets/profile_headshot.png';
+import '../styles/global.css';
 
 export interface Props {
   title: string;
@@ -15,13 +11,10 @@ export interface Props {
   image?: string;
   canonicalURL?: URL | string;
   noindex?: boolean;
-  noimageindex?: boolean;
-  type?: 'website' | 'article';
-  publishDate?: Date;
-  modifiedDate?: Date;
-  author?: string;
-  section?: string;
-  tags?: string[];
+  // App pages pass their app to get the short app footer.
+  footerApp?: any;
+  // 'fab' gives the page FaB Collect's dark colours (see global.css).
+  theme?: 'light' | 'fab';
 }
 
 const {
@@ -30,77 +23,55 @@ const {
   image,
   canonicalURL,
   noindex = false,
-  noimageindex = false,
-  type = 'website',
-  publishDate,
-  modifiedDate,
-  author,
-  section,
-  tags = [],
+  footerApp,
+  theme = 'light',
 } = Astro.props;
 
 const canonicalURLString = canonicalURL ? new URL(canonicalURL, Astro.url).href : Astro.url.href;
-
-// Get optimized favicon URLs
-const faviconUrl = profileHeadshot.src;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={theme === 'light' ? undefined : theme}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/png" href={faviconUrl} />
-    <link rel="apple-touch-icon" href={faviconUrl} />
-    <meta name="generator" content={Astro.generator} />
-    <link rel="canonical" href={canonicalURLString} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <SEO
       title={title}
       description={description}
       image={image}
       canonicalURL={canonicalURLString}
       noindex={noindex}
-      noimageindex={noimageindex}
-      type={type}
-      publishDate={publishDate}
-      modifiedDate={modifiedDate}
-      author={author}
-      section={section}
-      tags={tags}
+      themeColor={theme === 'fab' ? '#103625' : '#ffffff'}
     />
-    <ViewTransitions />
   </head>
-  <body class="bg-white dark:bg-secondary-900">
-    <div class="wrapper">
+  <body class="bg-white font-sans text-ink antialiased">
+    <div class="flex min-h-screen flex-col">
       <Header />
-      <main>
+      <main class="flex-1">
         <slot />
       </main>
+      <Footer app={footerApp} />
     </div>
   </body>
 </html>
 
 <style is:global>
   html {
-    font-family: 'Inter', system-ui, sans-serif;
-    background-size: 224px;
-    /* Prevent layout shift from scrollbar */
+    scroll-behavior: smooth;
     overflow-y: scroll;
   }
-  code {
-    background-color: rgba(115, 115, 115, 0.1);
-    color: #fff;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
-  .wrapper {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  main {
-    flex: 1;
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 </style>

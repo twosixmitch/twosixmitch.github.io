@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0a0a0a;
+  --color-ink-raised: #1c1c1e;
+  --color-subtle: #3a3a3c;
+  --color-muted: #6e6e73;
+  --color-muted-dark: #a1a1a6;
+  --color-surface: #f5f5f7;
+  --color-line: #e3e3e6;
+  --color-line-strong: #d2d2d7;
+  --color-line-dashed: #c7c7cc;
+  --color-line-dark: #48484a;
+  /* Active nav link; header background. Themes override these. */
+  --color-accent: #0a0a0a;
+  --color-bar: #ffffff;
+
+  --font-sans: 'Mona Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --container-site: 1120px;
+}
+
+/* FaB Collect page: the app's charcoal, green and gold. White and ink swap,
+   so every component inverts without extra classes. */
+[data-theme='fab'] {
+  color-scheme: dark;
+  --color-white: #141414;
+  --color-ink: #f4efe6;
+  --color-ink-raised: #262626;
+  --color-subtle: #d4cec3;
+  --color-muted: #9e988e;
+  --color-muted-dark: #9e988e;
+  --color-surface: #1e1e1e;
+  --color-line: #2c2c2c;
+  --color-line-strong: #383838;
+  --color-line-dashed: #444444;
+  --color-line-dark: #444444;
+  --color-accent: #f0c47a;
+  --color-bar: #103625;
+}
+
+/* Google Forms has no dark mode; invert the embed so it isn't a white block.
+   The hue rotation keeps its blues blue. */
+[data-theme='fab'] .support-form {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+/* Tailwind 4 defaults borders to currentColor; keep the v3 default. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}

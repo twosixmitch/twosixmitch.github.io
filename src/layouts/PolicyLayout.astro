@@ -1,0 +1,90 @@
+---
+import Base from './Base.astro';
+import { APP_LIST } from '../data/apps.js';
+
+// Docs-style privacy policy page: policy switcher on the left, the policy
+// in the middle, and an "On this page" outline on the right.
+export interface Props {
+  app: any;
+  title: string;
+  description: string;
+  updated: string;
+  summary: string;
+  sections: { id: string; title: string }[];
+}
+
+const { app, title, description, updated, summary, sections } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <div class="mx-auto flex max-w-site flex-wrap items-start gap-12 px-5 pb-28 pt-12 sm:px-8 sm:pt-14">
+    <nav aria-label="Privacy policies" class="flex flex-[1_1_200px] flex-col gap-1 text-sm lg:sticky lg:top-24">
+      <div class="px-3 pb-2 text-xs font-semibold text-muted">Privacy policies</div>
+      {APP_LIST.map((other) => (
+        <a
+          href={other.privacyHref}
+          class:list={['rounded-lg px-3 py-2', other === app ? 'bg-surface font-semibold' : 'text-subtle hover:bg-surface']}
+          aria-current={other === app ? 'page' : undefined}
+        >
+          {other.name}
+        </a>
+      ))}
+    </nav>
+
+    <article class="policy flex min-w-0 max-w-[680px] flex-[999_1_520px] flex-col gap-[18px] text-base leading-[1.7] text-subtle">
+      <div class="text-[13px] text-muted"><a href={app.href} class="hover:text-ink">{app.name}</a> › Privacy policy</div>
+      <h1 class="text-[clamp(36px,4vw,48px)] font-bold leading-[1.08] tracking-[-0.04em] text-ink">Privacy Policy</h1>
+      <p class="text-sm text-muted">{app.storeName} · {updated}</p>
+      <div class="mt-2 flex flex-col gap-1.5 rounded-xl border border-line bg-surface px-6 py-5">
+        <div class="text-sm font-semibold text-ink">In short</div>
+        <p class="text-[15px] leading-[1.6]">{summary}</p>
+      </div>
+      <slot />
+    </article>
+
+    <nav aria-label="On this page" class="hidden flex-[1_1_200px] flex-col gap-2.5 border-l border-line pl-5 text-[13px] leading-[1.4] lg:sticky lg:top-24 lg:flex">
+      <div class="pb-1 font-semibold">On this page</div>
+      {sections.map((section) => (
+        <a href={`#${section.id}`} class="text-muted hover:text-ink">{section.title}</a>
+      ))}
+    </nav>
+  </div>
+</Base>
+
+<style is:global>
+  .policy h2 {
+    margin-top: 28px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e3e3e6;
+    font-size: 24px;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #0a0a0a;
+    scroll-margin-top: 88px;
+  }
+  .policy h3 {
+    margin-top: 4px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #0a0a0a;
+  }
+  .policy ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 20px;
+    list-style: disc;
+  }
+  .policy strong {
+    font-weight: 600;
+    color: #0a0a0a;
+  }
+  .policy p a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .policy p a:hover {
+    color: #6e6e73;
+  }
+</style>

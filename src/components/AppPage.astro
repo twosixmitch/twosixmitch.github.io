@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import StoreButtons from './StoreButtons.astro';
+import Media from './Media.astro';
+
+// Product page shared by every app. Anything extra (such as a legal
+// notice) can be passed in through the default slot and renders at the end.
+export interface Props {
+  app: any;
+}
+
+const { app } = Astro.props;
+
+// Five screenshots sit a little narrower than three so the row stays balanced.
+const wide = app.screenshots.length <= 3;
+const shotWidth = wide ? 'w-[min(240px,62vw)]' : 'w-[min(200px,56vw)]';
+---
+
+<section id="download" class="scroll-mt-16">
+  <div class="mx-auto flex max-w-site flex-col items-center gap-[22px] px-5 pt-20 text-center sm:px-8 sm:pt-24">
+    <Image src={app.icon} alt={`${app.name} app icon`} width={112} height={112} densities={[1, 2]} class="h-28 w-28 rounded-[26px] shadow-[0_8px_24px_rgba(0,0,0,0.12)]" />
+    <h1 class="text-[clamp(44px,7.4vw,92px)] font-bold leading-none tracking-[-0.05em]">{app.name}</h1>
+    <p class="max-w-[640px] text-balance text-[clamp(19px,2vw,24px)] leading-[1.45] text-muted">{app.summary}</p>
+    <StoreButtons appStore={app.appStore} googlePlay={app.googlePlay} class="pt-2" />
+  </div>
+</section>
+
+<section id="screenshots" class="scroll-mt-16" aria-label="Screenshots">
+  <div class="mx-auto max-w-site px-5 pt-20 sm:px-8">
+    <div class="-mx-5 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8">
+      <ul class:list={['mx-auto flex w-max items-start', app.screenshots.length > 3 ? 'gap-5' : 'gap-6']}>
+        {app.screenshots.map((shot: any, i: number) => (
+          <li>
+            <figure class="flex flex-col gap-3.5 text-center">
+              <Media
+                image={shot.image}
+                width={wide ? 240 : 200}
+                alt={`${app.name} screenshot: ${shot.caption}`}
+                label={`Screenshot ${i + 1}`}
+                size="1080 × 1920"
+                class={shot.image ? `h-auto ${shotWidth}` : `aspect-[9/16] ${shotWidth} rounded-3xl`}
+              />
+              <figcaption class="text-[15px] font-medium">{shot.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="scroll-mt-16">
+  <div class="mx-auto flex max-w-site flex-col gap-10 px-5 pt-28 sm:px-8 sm:pt-[120px]">
+    <h2 class="text-balance text-[clamp(30px,3.6vw,44px)] font-bold leading-[1.1] tracking-[-0.035em]">{app.featuresHeading}</h2>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-8 border-t border-line pt-8">
+      {app.features.map((feature: any) => (
+        <div class="flex flex-col gap-2">
+          <h3 class="text-lg font-semibold">{feature.title}</h3>
+          <p class="text-[15px] leading-[1.55] text-muted">{feature.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="support" class="scroll-mt-16">
+  <div class="mx-auto flex max-w-site flex-col gap-5 px-5 pb-24 pt-28 sm:px-8 sm:pt-[120px]">
+    <div class="flex flex-col gap-2.5">
+      <h2 class="text-[clamp(30px,3.6vw,44px)] font-bold leading-[1.1] tracking-[-0.035em]">Questions or feedback?</h2>
+      <p class="text-[17px] leading-[1.55] text-muted">Found a bug or have an idea? Send a message and I'll get back to you.</p>
+    </div>
+    <div class="overflow-hidden rounded-[20px] border border-line bg-surface">
+      <iframe
+        src={app.supportForm}
+        title={`${app.name} support form`}
+        class="support-form block h-[850px] w-full border-0"
+        loading="lazy"
+      >
+        Loading…
+      </iframe>
+    </div>
+    <div class="mt-5 flex flex-col gap-2.5 rounded-[20px] border border-line p-8">
+      <h2 class="text-xl font-semibold">Your privacy</h2>
+      <p class="text-[15px] leading-[1.55] text-muted">{app.privacySummary}</p>
+      <a href={app.privacyHref} class="mt-2 text-[15px] font-medium hover:text-muted">Read the privacy policy ›</a>
+    </div>
+    <slot />
+  </div>
+</section>
