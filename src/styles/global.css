@@ -11,6 +11,8 @@
   --color-line-strong: #d2d2d7;
   --color-line-dashed: #c7c7cc;
   --color-line-dark: #48484a;
+  /* "Live" status dot on the home page. */
+  --color-status: #34c759;
   /* Active nav link; header background. Themes override these. */
   --color-accent: #0a0a0a;
   --color-bar: #ffffff;

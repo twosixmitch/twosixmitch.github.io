@@ -28,7 +28,10 @@ const values = [
   <section>
     <div class="mx-auto flex max-w-site flex-col items-center gap-7 px-5 pt-20 text-center sm:px-8 sm:pt-28">
       <span class="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-[13px] text-subtle">
-        <span class="h-[7px] w-[7px] rounded-full bg-ink" aria-hidden="true"></span>
+        <span class="relative flex h-[7px] w-[7px]" aria-hidden="true">
+          <span class="absolute inline-flex h-full w-full rounded-full bg-status opacity-75 motion-safe:animate-ping"></span>
+          <span class="relative inline-flex h-[7px] w-[7px] rounded-full bg-status"></span>
+        </span>
         On the App Store and Google Play
       </span>
       <h1 class="text-[length:min(88px,calc((100vw_-_48px)/7.2))] font-bold leading-[1.02] tracking-[-0.045em]">
