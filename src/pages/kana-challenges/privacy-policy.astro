@@ -19,8 +19,8 @@ const sections = [
   app={APPS.kana}
   title="Privacy Policy - Learn Japanese: Write Hiragana"
   description="Privacy Policy for Learn Japanese: Write Hiragana mobile app by Mitchell Duncan. Learn how we collect, use, and protect your information. Available on Google Play and the App Store."
-  updated="Last updated: March 2026"
-  summary="No accounts and no personal details. Anonymous usage data is collected through Mixpanel to improve the app, and is not used for personalised advertising."
+  updated="Last updated: December 2026"
+  summary="No accounts and no ads, and the app doesn't ask for your name or email. It sends usage data to Mixpanel, so we can see how the app is used and improve it."
   sections={sections}
 >
   <p>
@@ -38,19 +38,24 @@ const sections = [
     We collect certain types of data to improve app functionality and user experience. The information collected falls into the following categories:
   </p>
   <h3>a. Analytics and Usage Data</h3>
-  <p>We use Mixpanel to collect non-personal usage data, including:</p>
+  <p>We use Mixpanel to collect usage data, including:</p>
   <ul>
-    <li>App interactions (e.g., screens viewed, features used)</li>
-    <li>Session duration and engagement time</li>
-    <li>Game results, challenge completions, and achievements</li>
-    <li>Device information (e.g., operating system, app version)</li>
+    <li>When you open the app and how long you use it.</li>
+    <li>Games played and their results, and the characters, rows and achievements you complete.</li>
+    <li>When a review is requested.</li>
+    <li>Your operating system (Android or iOS) and app version.</li>
+    <li>Whether you have Premium, and whether a purchase or restore worked, including the store's error message if it didn't.</li>
+    <li>Your approximate location, such as your city or country, which Mixpanel works out from your IP address. The app doesn't read your IP address itself.</li>
   </ul>
+  <p>
+    Premium is a one-time purchase. Google Play or the App Store handles the payment, and we don't receive your payment details. The app saves on your device whether you have Premium.
+  </p>
   <h3>b. Identifiers</h3>
   <p>
-    A randomly generated installation ID is stored on your device to recognize returning users without linking to personally identifiable information.
+    An installation ID is saved on your device and sent with usage data, so we can recognize returning players. The app makes it by scrambling an ID your device provides. It doesn't send the original ID to Mixpanel. The installation ID may stay the same if you delete and reinstall the app.
   </p>
   <p>
-    No user accounts or personally identifiable information (such as email addresses) are collected.
+    The app has no user accounts and doesn't ask for your name or email address. If you use the contact form on our website, which is a Google Form, we receive the name, email address and message you enter, and use them to reply to you.
   </p>
 
   <h2 id="how-we-use-your-information">2. How We Use Your Information</h2>
@@ -62,7 +67,7 @@ const sections = [
     <li>Ensuring the stability and security of the App</li>
   </ul>
   <p>
-    We do not use collected data for personalized advertising or user tracking across third-party apps and websites.
+    We don't use this data for advertising, and we don't use it to track you across other companies' apps and websites.
   </p>
 
   <h2 id="third-party-services">3. Third-Party Services</h2>
@@ -73,13 +78,11 @@ const sections = [
   <p>This service may process data in accordance with its respective privacy policy.</p>
 
   <h2 id="device-permissions">4. Device Permissions</h2>
-  <p>The App may request access to the following device features:</p>
-  <ul>
-    <li><strong>Wi-Fi</strong> – To enable in-app purchases through Google Play or the App Store.</li>
-    <li><strong>Storage</strong> – To save and manage game progress and settings locally on your device.</li>
-  </ul>
   <p>
-    All accessed data remains on your device and is not transmitted to external servers, except for anonymous analytics data as described above.
+    The app uses the internet to send usage data, and to buy and restore Premium through Google Play or the App Store. On Android, it can also check your network and Wi-Fi connection.
+  </p>
+  <p>
+    Your progress and settings are saved on your device. The app doesn't ask for access to your files, camera, microphone, contacts or precise location.
   </p>
 
   <h2 id="childrens-privacy">5. Children's Privacy</h2>
@@ -88,7 +91,12 @@ const sections = [
   </p>
 
   <h2 id="managing-your-data">6. Managing Your Data</h2>
-  <p>You can delete the app to remove all stored data, including installation ID and locally saved files.</p>
+  <p>
+    Deleting the app removes the data saved on your device, including your progress. It doesn't delete usage data already sent to Mixpanel.
+  </p>
+  <p>
+    To ask about your data, contact us at the address below. Because usage data isn't linked to your name or email, we may not be able to find yours.
+  </p>
 
   <h2 id="changes">7. Changes to This Privacy Policy</h2>
   <p>

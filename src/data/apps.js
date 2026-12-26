@@ -26,7 +26,7 @@ export const APPS = {
     appStore: 'https://apps.apple.com/us/app/hiragana-practice-katakana/id6739795837',
     googlePlay: 'https://play.google.com/store/apps/details?id=com.twosixmitch.kanachallenges',
     supportForm: 'https://docs.google.com/forms/d/e/1FAIpQLSc-3mf1pKwSNg47W_R6xIxxY4bG2GBBLEc3htsAp4meOdSbfw/viewform?embedded=true',
-    privacySummary: 'No accounts and no personal details. Only anonymous usage stats, used to improve the app.',
+    privacySummary: 'No accounts and no ads. The app collects usage data to help improve it.',
     featuresHeading: 'Everything you need to learn kana.',
     features: [
       {
