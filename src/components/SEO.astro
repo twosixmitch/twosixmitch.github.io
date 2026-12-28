@@ -5,6 +5,9 @@ export interface Props {
   title: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
+  // schema.org data, added to the page as JSON-LD.
+  schema?: Record<string, unknown>;
   canonicalURL?: string;
   noindex?: boolean;
   themeColor?: string;
@@ -14,6 +17,8 @@ const {
   title,
   description = SITE.description,
   image,
+  imageAlt = OPEN_GRAPH.image.alt,
+  schema,
   canonicalURL,
   noindex = false,
   themeColor = '#ffffff',
@@ -38,7 +43,7 @@ const imageURL = new URL(image ?? OPEN_GRAPH.image.src, Astro.url);
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={imageURL.href} />
-<meta property="og:image:alt" content={OPEN_GRAPH.image.alt} />
+<meta property="og:image:alt" content={imageAlt} />
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:locale" content={SITE.defaultLanguage} />
 
@@ -47,8 +52,9 @@ const imageURL = new URL(image ?? OPEN_GRAPH.image.src, Astro.url);
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageURL.href} />
-<meta name="twitter:image:alt" content={OPEN_GRAPH.image.alt} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="generator" content={Astro.generator} />
 <meta name="theme-color" content={themeColor} />
+{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}

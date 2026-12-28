@@ -22,9 +22,16 @@ const values = [
     icon: '<path d="M4 5.5h16v10H9l-5 4v-14z"></path>',
   },
 ];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: `${SITE.website}/`,
+};
 ---
 
-<Base title={SITE.title} description={SITE.description}>
+<Base title={SITE.title} description={SITE.description} schema={schema}>
   <section>
     <div class="mx-auto flex max-w-site flex-col items-center gap-7 px-5 pt-20 text-center sm:px-8 sm:pt-28">
       <span class="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-[13px] text-subtle">

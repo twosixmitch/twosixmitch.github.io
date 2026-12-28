@@ -9,6 +9,8 @@ export interface Props {
   title: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
+  schema?: Record<string, unknown>;
   canonicalURL?: URL | string;
   noindex?: boolean;
   // App pages pass their app to get the short app footer.
@@ -21,6 +23,8 @@ const {
   title,
   description = SITE.description,
   image,
+  imageAlt,
+  schema,
   canonicalURL,
   noindex = false,
   footerApp,
@@ -42,6 +46,8 @@ const canonicalURLString = canonicalURL ? new URL(canonicalURL, Astro.url).href 
       title={title}
       description={description}
       image={image}
+      imageAlt={imageAlt}
+      schema={schema}
       canonicalURL={canonicalURLString}
       noindex={noindex}
       themeColor={theme === 'fab' ? '#103625' : '#ffffff'}

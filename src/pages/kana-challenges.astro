@@ -1,13 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
 import AppPage from '../components/AppPage.astro';
+import { SITE } from '../config.js';
 import { APPS } from '../data/apps.js';
+
+const app = APPS.kana;
+const description =
+  'Learn to read and write hiragana and katakana. Trace characters in the right stroke order, then review them before you forget. Free to download on iPhone and Android.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: app.name,
+  alternateName: app.schema.alternateName,
+  description,
+  url: Astro.url.href,
+  image: new URL('/kana-challenges-share.png', Astro.site).href,
+  operatingSystem: 'iOS, Android',
+  applicationCategory: app.schema.category,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: SITE.name, url: SITE.website },
+  sameAs: [app.appStore, 'https://play.google.com/store/apps/details?id=com.twosixmitch.kanachallenges'],
+};
 ---
 
 <Base
-  title="Kana Challenges - Learn Japanese: Write Hiragana"
-  description="Learn Japanese Hiragana and Katakana by drawing each character with the right stroke order. Free on the App Store and Google Play."
-  footerApp={APPS.kana}
+  title="Hiragana & Katakana Writing App - Kana Challenges"
+  description={description}
+  image="/kana-challenges-share.png"
+  imageAlt="Kana Challenges: learn to write hiragana and katakana"
+  schema={schema}
+  footerApp={app}
 >
-  <AppPage app={APPS.kana} />
+  <AppPage app={app} />
 </Base>
