@@ -34,6 +34,9 @@ const imageURL = new URL(image ?? OPEN_GRAPH.image.src, Astro.url);
 <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
 <link rel="canonical" href={canonicalURLString} />
 
+<!-- Google Search Console ownership; keep it, or access is lost -->
+<meta name="google-site-verification" content="MY6C7vW0teVZ1WVy9VQeVjWgwvV5q48pF0hdTm430Cg" />
+
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content={canonicalURLString} />
