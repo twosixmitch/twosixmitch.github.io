@@ -8,11 +8,12 @@ export interface Props {
 const { appStore, googlePlay, class: className } = Astro.props;
 ---
 
+{/* No noreferrer: App Store Connect uses the referrer to count visits from this site. */}
 <div class:list={['flex flex-wrap justify-center gap-3', className]}>
   <a
     href={appStore}
     target="_blank"
-    rel="noopener noreferrer"
+    rel="noopener"
     class="inline-flex min-h-[52px] items-center gap-2.5 rounded-[14px] bg-ink px-[22px] text-white transition-opacity hover:text-white hover:opacity-85"
   >
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -26,7 +27,7 @@ const { appStore, googlePlay, class: className } = Astro.props;
   <a
     href={googlePlay}
     target="_blank"
-    rel="noopener noreferrer"
+    rel="noopener"
     class="inline-flex min-h-[52px] items-center gap-2.5 rounded-[14px] bg-ink px-[22px] text-white transition-opacity hover:text-white hover:opacity-85"
   >
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">

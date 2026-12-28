@@ -10,7 +10,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     <Logo />
     <nav aria-label="Apps" class="flex gap-4 text-[13px] text-subtle sm:gap-7 sm:text-sm">
       {APP_LIST.map((app) => {
-        const active = path === app.href || path.startsWith(`${app.href}/`);
+        const active = `${path}/`.startsWith(app.href);
         return (
           <a
             href={app.href}
